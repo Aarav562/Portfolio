@@ -29,6 +29,8 @@
   --text-title--line-height: 1.25;
   --text-metric: 30px;
   --text-metric--line-height: 1.6;
+  --text-stat: 26px; /* mobile "At a glance" values */
+  --text-stat--line-height: 1.6;
   --text-card-title: 28px;
   --text-card-title--line-height: 1.6;
   --text-subtitle: 25px;
