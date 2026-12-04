@@ -16,11 +16,10 @@ export type ProjectCardProps = {
   repo?: { url: string; path: string };
   detailsHref: string;
   /**
-   * Optional block beside the technical detail from lg up, stacked on smaller screens.
-   * "after": evidence panel to the right of a 580px detail column (ARA).
-   * "before": image to the left of a 330px detail column, vertically centered (Employee Attrition).
+   * Optional block to the right of a 580px detail column from lg up, stacked below it on smaller screens
+   * (the evidence panel on the featured ARA card).
    */
-  media?: { content: ReactNode; position: "before" | "after" };
+  media?: ReactNode;
 };
 
 /**
@@ -43,8 +42,8 @@ export function ProjectCard({
   const detail = (
     <div
       className={`flex flex-col gap-5 text-fg-secondary ${
-        media?.position === "after" ? "lg:w-[580px] lg:shrink-0" : ""
-      } ${media?.position === "before" ? "lg:w-[330px] lg:shrink-0" : ""}`}
+        media ? "lg:w-[580px] lg:shrink-0" : ""
+      }`}
     >
       <ul className="flex flex-col gap-3 text-body-sm">
         {highlights.map((h) => (
@@ -79,18 +78,9 @@ export function ProjectCard({
         <p className="text-body text-fg-secondary">{description}</p>
       </header>
 
-      <div
-        className={`flex flex-1 flex-col gap-5 lg:flex-row lg:gap-6 ${
-          media?.position === "before" ? "lg:items-center" : "lg:items-start"
-        } ${media?.position === "after" ? "gap-6" : ""}`}
-      >
-        {media?.position === "before" && (
-          <div className="min-w-0 flex-1">{media.content}</div>
-        )}
+      <div className="flex flex-1 flex-col gap-6 lg:flex-row lg:items-start">
         {detail}
-        {media?.position === "after" && (
-          <div className="min-w-0 flex-1">{media.content}</div>
-        )}
+        {media && <div className="min-w-0 flex-1">{media}</div>}
       </div>
 
       <footer className="flex items-center gap-3 border-t border-line pt-5">
