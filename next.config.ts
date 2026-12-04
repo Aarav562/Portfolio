@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // Hide the Next.js "N" badge that floats over the page during `next dev`.
+  devIndicators: false,
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {
