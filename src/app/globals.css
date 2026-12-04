@@ -9,6 +9,7 @@
   --color-bg: #0a0a0b; /* Background */
   --color-surface: #111113; /* Surface */
   --color-line: #1f1f23; /* borders and dividers (not a Figma variable) */
+  --color-line-strong: #2a2a30; /* "Team project" badge border (not a Figma variable) */
   --color-fg: #ededef; /* Primary text */
   --color-fg-secondary: #8b8b94; /* Secondary text */
   --color-fg-muted: #5a5a63; /* Muted text */
@@ -29,10 +30,14 @@
   --text-title--line-height: 1.25;
   --text-metric: 30px;
   --text-metric--line-height: 1.6;
+  --text-metric-sm: 25px; /* mobile project metrics */
+  --text-metric-sm--line-height: 1.6;
   --text-stat: 26px; /* mobile "At a glance" values */
   --text-stat--line-height: 1.6;
   --text-card-title: 28px;
   --text-card-title--line-height: 1.6;
+  --text-card-title-sm: 24px; /* project titles (featured card on mobile too) */
+  --text-card-title-sm--line-height: 1.6;
   --text-subtitle: 25px;
   --text-subtitle--line-height: 1.4;
   --text-subtitle-sm: 22px; /* mobile hero role line */
@@ -55,6 +60,8 @@
   --text-micro--line-height: 1.6;
   --text-nano: 10px;
   --text-nano--line-height: 1.6;
+  --text-pico: 9px; /* mobile repo paths */
+  --text-pico--line-height: 1.6;
 
   /* Layout */
   --container-page: 1120px; /* content width inside 160px gutters at 1440 */
