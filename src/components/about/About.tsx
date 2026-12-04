@@ -1,7 +1,6 @@
 import { Section } from "@/components/layout/Section";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import { FactItem } from "./FactItem";
-import { StatBlock } from "./StatBlock";
 
 const facts = [
   {
@@ -22,16 +21,10 @@ const facts = [
   },
 ];
 
-const stats = [
-  { value: "450+", label: "DSA problems" },
-  { value: "5", label: "shipped projects" },
-  { value: "76%", label: "Recall@8 achieved" },
-];
-
 /**
  * About section (Figma 2:22 desktop, 2:29 mobile).
  * Desktop: the bio (640px) and the facts column (432px) sit side by side with a 48px gap.
- * Mobile: everything stacks, and an "At a glance" stat row appears at the bottom (mobile frame only).
+ * Mobile: the same content, stacked.
  */
 export function About() {
   return (
@@ -54,15 +47,6 @@ export function About() {
           ))}
         </dl>
       </div>
-
-      <dl
-        aria-label="At a glance"
-        className="flex gap-3 border-t border-line pt-7 md:hidden"
-      >
-        {stats.map((s) => (
-          <StatBlock key={s.label} {...s} />
-        ))}
-      </dl>
     </Section>
   );
 }

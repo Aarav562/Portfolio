@@ -32,8 +32,6 @@
   --text-metric--line-height: 1.6;
   --text-metric-sm: 25px; /* mobile project metrics */
   --text-metric-sm--line-height: 1.6;
-  --text-stat: 26px; /* mobile "At a glance" values */
-  --text-stat--line-height: 1.6;
   --text-card-title: 28px;
   --text-card-title--line-height: 1.6;
   --text-card-title-sm: 24px; /* project titles (featured card on mobile too) */

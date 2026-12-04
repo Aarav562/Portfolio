@@ -3,12 +3,11 @@ import { AvailabilityBadge } from "@/components/ui/AvailabilityBadge";
 import { Button } from "@/components/ui/Button";
 import { DotGrid } from "./DotGrid";
 import { SocialLinks } from "./SocialLinks";
-import { TerminalReadout } from "./TerminalReadout";
 
 /**
  * Hero section (Figma 2:21 desktop, 2:28 mobile).
  * Top padding is 56px on mobile and 100px on desktop, measured below the 64px fixed navbar.
- * The dot grid shows on desktop only and the terminal readout on mobile only, as in the two frames.
+ * Mobile shows the same content as desktop, minus the decorative dot grid, which only fits from xl up.
  */
 export function Hero() {
   return (
@@ -18,38 +17,34 @@ export function Hero() {
         <DotGrid className="absolute -top-9 left-[604px] hidden xl:block" />
 
         <div className="relative flex flex-col gap-8 md:gap-9">
-          <div className="flex flex-col gap-8">
-            <div className="flex max-w-[640px] flex-col items-start gap-6">
-              <AvailabilityBadge>Open to AI/ML internships &amp; roles</AvailabilityBadge>
+          <div className="flex max-w-[640px] flex-col items-start gap-6">
+            <AvailabilityBadge>Open to AI/ML internships &amp; roles</AvailabilityBadge>
 
-              <div className="flex flex-col gap-3 text-fg">
-                <h1 className="text-headline leading-[1.1] font-semibold md:text-display">
-                  Aarav D.C
-                </h1>
-                <p className="text-subtitle-sm font-medium md:text-subtitle">
-                  AI Engineer — LLM apps, agentic RAG &amp; retrieval evaluation
-                </p>
-              </div>
-
-              <p className="text-body text-fg-secondary">
-                I build retrieval-augmented systems with LangGraph and benchmark
-                them like experiments: ablations, gold evidence, significance
-                tests.
+            <div className="flex flex-col gap-3 text-fg">
+              <h1 className="text-headline leading-[1.1] font-semibold md:text-display">
+                Aarav D.C
+              </h1>
+              <p className="text-subtitle-sm font-medium md:text-subtitle">
+                AI Engineer — LLM apps, agentic RAG &amp; retrieval evaluation
               </p>
-
-              <div className="flex gap-3">
-                <Button href="#projects">View projects</Button>
-                <Button
-                  href="https://github.com/Aarav562"
-                  variant="ghost"
-                  external
-                >
-                  GitHub ↗
-                </Button>
-              </div>
             </div>
 
-            <TerminalReadout className="md:hidden" />
+            <p className="text-body text-fg-secondary">
+              I build retrieval-augmented systems with LangGraph and benchmark
+              them like experiments: ablations, gold evidence, significance
+              tests.
+            </p>
+
+            <div className="flex gap-3">
+              <Button href="#projects">View projects</Button>
+              <Button
+                href="https://github.com/Aarav562"
+                variant="ghost"
+                external
+              >
+                GitHub ↗
+              </Button>
+            </div>
           </div>
 
           <SocialLinks />
