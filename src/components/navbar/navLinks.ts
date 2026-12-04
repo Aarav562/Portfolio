@@ -5,5 +5,5 @@ export const navLinks = [
   { label: "Contact", href: "#contact" },
 ] as const;
 
-/** Put the résumé file at public/resume.pdf. */
+/** Résumé PDF served from public/resume.pdf; opens in a new tab. */
 export const resumeHref = "/resume.pdf";
