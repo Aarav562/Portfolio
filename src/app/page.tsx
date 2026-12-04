@@ -1,3 +1,14 @@
+import { Hero } from "@/components/hero/Hero";
+import { Navbar } from "@/components/navbar/Navbar";
+
 export default function Home() {
-  return <main />;
+  return (
+    <>
+      <Navbar />
+      {/* pt-16 keeps content below the 64px fixed navbar. */}
+      <main className="pt-16">
+        <Hero />
+      </main>
+    </>
+  );
 }
