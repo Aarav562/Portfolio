@@ -1,0 +1,72 @@
+@import "tailwindcss";
+
+/*
+ * Design tokens from Figma (file T3ZaCbB106K9xSeqoyvWgW, frames Desktop 2:19 / Mobile 2:26).
+ * The site is dark-only; there is no light theme in the design.
+ */
+@theme {
+  /* Colors: Figma variables, plus the hard-coded border color */
+  --color-bg: #0a0a0b; /* Background */
+  --color-surface: #111113; /* Surface */
+  --color-line: #1f1f23; /* borders and dividers (not a Figma variable) */
+  --color-fg: #ededef; /* Primary text */
+  --color-fg-secondary: #8b8b94; /* Secondary text */
+  --color-fg-muted: #5a5a63; /* Muted text */
+  --color-accent: #7dd3fc; /* Accent */
+
+  /* Fonts: set by next/font in layout.tsx */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* Type scale: size / line-height / tracking */
+  --text-display: 72px;
+  --text-display--line-height: 1.1;
+  --text-display--letter-spacing: -1.44px;
+  --text-headline: 44px;
+  --text-headline--line-height: 1.25;
+  --text-headline--letter-spacing: -0.88px;
+  --text-title: 32px;
+  --text-title--line-height: 1.25;
+  --text-metric: 30px;
+  --text-metric--line-height: 1.6;
+  --text-card-title: 28px;
+  --text-card-title--line-height: 1.6;
+  --text-subtitle: 25px;
+  --text-subtitle--line-height: 1.4;
+  --text-lead: 18px;
+  --text-lead--line-height: 1.6;
+  --text-logo: 17px;
+  --text-logo--line-height: 1.6;
+  --text-body: 16px;
+  --text-body--line-height: 1.6;
+  --text-body-sm: 15px;
+  --text-body-sm--line-height: 1.6;
+  --text-ui: 14px;
+  --text-ui--line-height: 1.6;
+  --text-label: 13px;
+  --text-label--line-height: 1.6;
+  --text-caption: 12px;
+  --text-caption--line-height: 1.6;
+  --text-micro: 11px;
+  --text-micro--line-height: 1.6;
+  --text-nano: 10px;
+  --text-nano--line-height: 1.6;
+
+  /* Layout */
+  --container-page: 1120px; /* content width inside 160px gutters at 1440 */
+
+  /* Radius */
+  --radius-button: 8px;
+  --radius-card: 12px;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 64px; /* height of the fixed navbar */
+}
+
+body {
+  background: var(--color-bg);
+  color: var(--color-fg);
+  font-family: var(--font-sans);
+}
