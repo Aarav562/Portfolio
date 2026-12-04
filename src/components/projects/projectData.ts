@@ -93,7 +93,7 @@ export const fakeNewsProject: ProjectData = {
     "https://github.com/Aarav562/Fake-News-Detection-Comparative-Analysis-of-Classical-vs-Neural-NLP-Models#readme",
 };
 
-/** Full-width card with the dashboard screenshot. It has no repo, so "Details →" opens the full-size image. */
+/** Full-width card with the dashboard screenshot. It has no repo, so "Details →" opens the live Tableau Public dashboard. */
 export const attritionProject: ProjectData = {
   index: "PROJECT / 05",
   title: "Employee Attrition Dashboard",
@@ -101,7 +101,8 @@ export const attritionProject: ProjectData = {
     "Interactive Tableau dashboard over 2,800 employee records, linking workload, overtime, salary, performance and job satisfaction to attrition by department and role level.",
   highlights: ["2,800 employee records.", "Attrition by department and role level."],
   tech: ["Tableau", "Data Visualization", "CSV / EDA"],
-  detailsHref: "/projects/attrition-dashboard.png",
+  detailsHref:
+    "https://public.tableau.com/app/profile/aarav.dc/viz/EmployeeAttrition_17877513632320/ExecutiveOverview",
 };
 
 export const moreProjectsHref = "https://github.com/Aarav562?tab=repositories";

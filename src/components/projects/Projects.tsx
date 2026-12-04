@@ -42,14 +42,22 @@ export function Projects() {
         media={{
           position: "before",
           content: (
-            <Image
-              src="/projects/attrition-dashboard.png"
-              alt="Tableau executive overview: 2,800 employees, 40.71% attrition rate, attrition donut chart, and employee counts by department and role level."
-              width={1311}
-              height={752}
-              sizes="(min-width: 1024px) 708px, 100vw"
-              className="h-auto w-full rounded-button"
-            />
+            <a
+              href={attritionProject.detailsHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Open the interactive Employee Attrition dashboard on Tableau Public"
+              className="block rounded-button transition-opacity hover:opacity-90 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+            >
+              <Image
+                src="/projects/attrition-dashboard.png"
+                alt="Tableau executive overview: 2,800 employees, 40.71% attrition rate, attrition donut chart, and employee counts by department and role level."
+                width={1311}
+                height={752}
+                sizes="(min-width: 1024px) 708px, 100vw"
+                className="h-auto w-full rounded-button"
+              />
+            </a>
           ),
         }}
       />
