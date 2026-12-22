@@ -49,30 +49,71 @@ export const facts: Fact[] = [
 export const contactLine =
   "I'm looking for AI and ML internships, and I'm happy to talk about retrieval, evaluation or anything on this page.";
 
+/** `icon` is a symbol in public/icons/skills.svg. */
 export const skills = [
   {
     id: "skills-llm",
     label: "LLMs and retrieval",
-    items: ["LangGraph", "LangChain", "Ollama", "vLLM", "Hugging Face", "Hybrid search", "Reranking", "LLM evaluation"],
+    items: [
+      { name: "LangGraph", icon: "langgraph" },
+      { name: "LangChain", icon: "langchain" },
+      { name: "Ollama", icon: "ollama" },
+      { name: "vLLM", icon: "vllm" },
+      { name: "Hugging Face", icon: "huggingface" },
+      { name: "Hybrid search", icon: "hybrid-search" },
+      { name: "Reranking", icon: "reranking" },
+      { name: "LLM evaluation", icon: "evaluation" },
+    ],
   },
   {
     id: "skills-ml",
     label: "Machine learning",
-    items: ["PyTorch", "TensorFlow", "Scikit-learn", "XGBoost", "Pandas", "NumPy"],
+    items: [
+      { name: "PyTorch", icon: "pytorch" },
+      { name: "TensorFlow", icon: "tensorflow" },
+      { name: "Scikit-learn", icon: "scikit-learn" },
+      { name: "XGBoost", icon: "xgboost" },
+      { name: "Pandas", icon: "pandas" },
+      { name: "NumPy", icon: "numpy" },
+    ],
   },
   {
     id: "skills-backend",
     label: "Backend and data",
-    items: ["FastAPI", "Pydantic", "PostgreSQL", "MySQL", "Redis", "Qdrant", "ChromaDB"],
+    items: [
+      { name: "FastAPI", icon: "fastapi" },
+      { name: "Pydantic", icon: "pydantic" },
+      { name: "PostgreSQL", icon: "postgresql" },
+      { name: "MySQL", icon: "mysql" },
+      { name: "Redis", icon: "redis" },
+      { name: "Qdrant", icon: "qdrant" },
+      { name: "ChromaDB", icon: "chromadb" },
+    ],
   },
   {
     id: "skills-languages",
     label: "Languages",
-    items: ["Python", "SQL", "TypeScript", "Java", "C++"],
+    items: [
+      { name: "Python", icon: "python" },
+      { name: "SQL", icon: "sql" },
+      { name: "TypeScript", icon: "typescript" },
+      { name: "Java", icon: "java" },
+      { name: "C++", icon: "cplusplus" },
+    ],
   },
   {
     id: "skills-tools",
     label: "Tools",
-    items: ["Docker", "Git", "GitHub Actions", "React", "Streamlit", "n8n", "Postman"],
+    items: [
+      { name: "Docker", icon: "docker" },
+      { name: "Git", icon: "git" },
+      { name: "GitHub Actions", icon: "github-actions" },
+      { name: "React", icon: "react" },
+      { name: "Streamlit", icon: "streamlit" },
+      { name: "n8n", icon: "n8n" },
+      { name: "Postman", icon: "postman" },
+    ],
   },
-];
+] as const;
+
+export type SkillName = (typeof skills)[number]["items"][number]["name"];

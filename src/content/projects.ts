@@ -1,3 +1,5 @@
+import type { SkillName } from "./profile";
+
 /**
  * Project content. Only projects with a public repository belong here.
  * Every sentence in `points` is also a passage the hero search can find, so keep each one self-contained.
@@ -10,6 +12,8 @@ export type Project = {
   summary: string;
   points: string[];
   stack: string[];
+  /** Entries of the skills section this project uses, checked against its requirements. */
+  skills: SkillName[];
   repo: string;
   team?: boolean;
 };
@@ -27,6 +31,11 @@ export const ara: Project = {
     "GitHub Actions runs 100+ backend tests on every push, then builds the production Docker image and starts it.",
   ],
   stack: ["LangGraph", "FastAPI", "React", "TypeScript", "PostgreSQL", "ChromaDB", "Ollama", "Docker"],
+  skills: [
+    "LangGraph", "LangChain", "Ollama", "Hybrid search", "Reranking", "LLM evaluation",
+    "FastAPI", "Pydantic", "PostgreSQL", "ChromaDB", "Python", "TypeScript", "React",
+    "Docker", "Git", "GitHub Actions",
+  ],
   repo: "https://github.com/Aarav562/Academic-Research-Assistant",
 };
 
@@ -42,6 +51,9 @@ export const ragApi: Project = {
     "Redis checks a session's revision in one atomic step, so two requests at once can't overwrite each other.",
   ],
   stack: ["FastAPI", "Qdrant", "Redis", "PostgreSQL", "Docker Compose", "pytest"],
+  skills: [
+    "FastAPI", "Pydantic", "PostgreSQL", "Redis", "Qdrant", "Python", "Docker", "Git",
+  ],
   repo: "https://github.com/Aarav562/Conversational-RAG-API",
 };
 
@@ -57,6 +69,9 @@ export const novartis: Project = {
     "The public score did not follow. The first and simplest submission is still the best, at 0.71.",
   ],
   stack: ["Python", "Cox regression", "PCA", "XGBoost"],
+  skills: [
+    "Python", "Pandas", "NumPy", "Scikit-learn", "XGBoost", "Git",
+  ],
   repo: "https://github.com/Aarav562/Novartis-Breast-Cancer-Progression-Prediction",
 };
 
@@ -70,6 +85,10 @@ export const earlier: Project[] = [
       "RAG chatbot over 489 questions and answers from 9 university departments, built as a team with FastAPI and LangGraph.",
     points: [],
     stack: ["FastAPI", "LangGraph", "ChromaDB", "React"],
+    skills: [
+      "LangGraph", "LangChain", "Hugging Face", "ChromaDB", "FastAPI", "Pandas",
+      "Streamlit", "React", "Python", "Git",
+    ],
     repo: "https://github.com/nabinkoirala452/AI-Based-Admission-Assistance-Chatbot",
     team: true,
   },
@@ -81,6 +100,9 @@ export const earlier: Project[] = [
       "Classical text classifiers on two datasets: 99.5% F1 on long articles, about 62% accuracy on short political claims.",
     points: [],
     stack: ["Scikit-learn", "TensorFlow", "NLTK"],
+    skills: [
+      "Scikit-learn", "TensorFlow", "Pandas", "NumPy", "Python", "Git",
+    ],
     repo: "https://github.com/Aarav562/Fake-News-Detection-Comparative-Analysis-of-Classical-vs-Neural-NLP-Models",
   },
 ];

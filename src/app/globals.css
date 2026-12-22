@@ -79,6 +79,16 @@ body {
   background-size: 100% 100%;
 }
 
+/* A skills box is a passage too, but it holds icons, so it gets a frame instead of marked lines. */
+.passage-box {
+  scroll-margin-top: 30vh;
+  transition: border-color 300ms;
+}
+
+.passage-box:target {
+  border-color: var(--color-accent);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .passage:target {
     transition: background-size 600ms 250ms ease-out;

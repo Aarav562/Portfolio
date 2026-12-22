@@ -50,7 +50,7 @@ export const passages: Passage[] = [
     id,
     group: "About",
     label: `Skills: ${label}`,
-    text: items.join(", "),
+    text: items.map((item) => item.name).join(", "),
   })),
   {
     id: "contact-line",
