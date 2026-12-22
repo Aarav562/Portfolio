@@ -21,11 +21,12 @@ A push to `main` deploys to GitHub Pages through `.github/workflows/deploy.yml`.
 |---|---|
 | Projects | `src/content/projects.ts` |
 | Bio, experience, skills, links | `src/content/profile.ts` |
+| Skill icons | `public/icons/skills.svg`, one symbol per icon (Simple Icons, CC0, and Lucide, ISC) |
 | What the search can find | `src/content/passages.ts`, built from the two files above |
 | Search index | `src/lib/search.ts` |
 | Colors and type | `src/app/globals.css` |
 | Résumé | `public/resume.pdf` |
 
-Only projects with a public repository are listed.
+Only projects with a public repository are listed. A project's `skills` list decides what lights up for it in the skills section.
 
 Each sentence on the page is wrapped in `PassageText` with the id it has in `passages.ts`. A new passage needs both, or its search result leads nowhere.
