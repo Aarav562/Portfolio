@@ -1,4 +1,5 @@
-import { groups, passages, type Group } from "@/content/passages";
+import { useRef, type PointerEvent } from "react";
+import { groups, passages, type Group, type Passage } from "@/content/passages";
 import type { Hit } from "@/lib/search";
 
 /*
@@ -42,10 +43,28 @@ type PassageMapProps = {
   active: number | null;
   /** Fades the links in. Off for the first render, so the page loads with the map complete. */
   animated: boolean;
+  /** The passage nearest the pointer. */
+  pointed: Passage | null;
+  onPoint: (passage: Passage | null) => void;
+  onOpen: (id: string) => void;
   className?: string;
 };
 
-export function PassageMap({ hits, active, animated, className = "" }: PassageMapProps) {
+/** How close, in map units, the pointer must be to pick a dot. */
+const REACH = 26;
+
+const nearest = (x: number, y: number) => {
+  let best: Passage | null = null;
+  let distance = REACH;
+  for (const passage of passages) {
+    const p = positions.get(passage.id)!;
+    const d = Math.hypot(p.x - x, p.y - y);
+    if (d < distance) [best, distance] = [passage, d];
+  }
+  return best;
+};
+
+export function PassageMap({ hits, active, animated, pointed, onPoint, onOpen, className = "" }: PassageMapProps) {
   const targets = hits.map(({ passage, score }) => ({ ...positions.get(passage.id)!, score, id: passage.id }));
   const total = targets.reduce((sum, t) => sum + t.score, 0);
   // Whole numbers, so the server and the browser print the same coordinates.
@@ -60,11 +79,37 @@ export function PassageMap({ hits, active, animated, className = "" }: PassageMa
     query.x += query.x > WIDTH / 2 ? -GAP * 3 : GAP * 3;
     query.y += query.y > HEIGHT / 2 ? -GAP * 2 : GAP * 2;
   }
+  const light = useRef<SVGCircleElement>(null);
+
+  /** The lattice brightens around the pointer. Written straight to the DOM, so moving doesn't re-render. */
+  const onPointerMove = (event: PointerEvent<SVGSVGElement>) => {
+    const box = event.currentTarget.getBoundingClientRect();
+    const x = ((event.clientX - box.left) / box.width) * WIDTH;
+    const y = ((event.clientY - box.top) / box.height) * HEIGHT;
+    light.current?.setAttribute("cx", x.toFixed(1));
+    light.current?.setAttribute("cy", y.toFixed(1));
+    light.current?.setAttribute("opacity", "1");
+    const passage = nearest(x, y);
+    if (passage?.id !== pointed?.id) onPoint(passage);
+  };
+  const onPointerLeave = () => {
+    light.current?.setAttribute("opacity", "0");
+    onPoint(null);
+  };
+
   const hitIds = new Set(targets.map((t) => t.id));
   const hitGroups = new Set(hits.map((h) => h.passage.group));
 
   return (
-    <svg aria-hidden viewBox={`0 0 ${WIDTH} ${HEIGHT}`} className={className}>
+    // Hidden from assistive tech: the result list and the page itself offer the same passages as links and text.
+    <svg
+      aria-hidden
+      viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
+      onPointerMove={onPointerMove}
+      onPointerLeave={onPointerLeave}
+      onClick={() => pointed && onOpen(pointed.id)}
+      className={`${className} ${pointed ? "cursor-pointer" : ""}`}
+    >
       <defs>
         <pattern id="lattice" width={GAP} height={GAP} patternUnits="userSpaceOnUse" x={-GAP / 2} y={-GAP / 2}>
           <circle cx={GAP / 2} cy={GAP / 2} r={1} className="fill-fg-muted" />
@@ -73,11 +118,18 @@ export function PassageMap({ hits, active, animated, className = "" }: PassageMa
           <stop offset="0.35" stopColor="#fff" stopOpacity="1" />
           <stop offset="1" stopColor="#fff" stopOpacity="0" />
         </radialGradient>
+        <pattern id="lattice-lit" width={GAP} height={GAP} patternUnits="userSpaceOnUse" x={-GAP / 2} y={-GAP / 2}>
+          <circle cx={GAP / 2} cy={GAP / 2} r={1.6} className="fill-accent" />
+        </pattern>
+        <mask id="lattice-light">
+          <circle ref={light} r={90} fill="url(#lattice-fade)" opacity={0} className="transition-opacity duration-300" />
+        </mask>
         <mask id="lattice-mask">
           <rect width={WIDTH} height={HEIGHT} fill="url(#lattice-fade)" />
         </mask>
       </defs>
       <rect width={WIDTH} height={HEIGHT} fill="url(#lattice)" mask="url(#lattice-mask)" />
+      <rect width={WIDTH} height={HEIGHT} fill="url(#lattice-lit)" mask="url(#lattice-light)" />
 
       {[...positions].map(([id, { x, y }]) =>
         hitIds.has(id) ? null : <circle key={id} cx={x} cy={y} r={2.5} className="fill-fg-soft" />,
@@ -115,11 +167,22 @@ export function PassageMap({ hits, active, animated, className = "" }: PassageMa
               </g>
             ))}
           </g>
-          <g className="map-query" style={{ transform: `translate(${query.x}px, ${query.y}px)` }}>
+          <g className={animated ? "map-query" : undefined} style={{ transform: `translate(${query.x}px, ${query.y}px)` }}>
             <circle r={8} className="fill-bg stroke-accent" strokeWidth={1.5} />
             <circle r={3} className="fill-accent" />
           </g>
         </>
+      )}
+
+      {pointed && (
+        <circle
+          cx={positions.get(pointed.id)!.x}
+          cy={positions.get(pointed.id)!.y}
+          r={9}
+          fill="none"
+          className="stroke-fg"
+          strokeWidth={1.5}
+        />
       )}
     </svg>
   );

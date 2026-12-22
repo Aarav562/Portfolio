@@ -46,7 +46,6 @@ export function FeaturedProject() {
             srcSet="/projects/ara-chat-1120.avif 1120w, /projects/ara-chat-1916.avif 1916w"
             sizes="(max-width: 1184px) 100vw, 1120px"
           />
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export has no image optimizer; the sizes are prebuilt */}
           <img
             src="/projects/ara-chat-1120.webp"
             srcSet="/projects/ara-chat-1120.webp 1120w, /projects/ara-chat-1916.webp 1916w"

@@ -110,6 +110,17 @@ mark {
     animation: map-links 300ms 200ms ease-out backwards;
   }
 
+  .hit-in {
+    animation: hit-in 320ms ease-out backwards;
+  }
+
+  @keyframes hit-in {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+  }
+
   @keyframes map-links {
     from {
       opacity: 0;
