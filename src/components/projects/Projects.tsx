@@ -4,7 +4,7 @@ import { TextLink } from "@/components/ui/TextLink";
 import { EvidencePanel } from "./EvidencePanel";
 import { ProjectCard } from "./ProjectCard";
 import {
-  fakeNewsProject,
+  earlierProjects,
   featuredProject,
   moreProjectsHref,
   pairedProjects,
@@ -12,7 +12,7 @@ import {
 
 /**
  * Projects section (Figma 2:23 desktop, 2:30 mobile).
- * Desktop rows: featured card, two half-width cards (24px gap), then a full-width card.
+ * Desktop rows: featured card, two half-width cards (24px gap), then two cards for earlier work.
  * Rows are 32px apart. On mobile every card stacks.
  */
 export function Projects() {
@@ -33,7 +33,11 @@ export function Projects() {
         ))}
       </div>
 
-      <ProjectCard {...fakeNewsProject} />
+      <div className="grid gap-8 md:grid-cols-2 md:gap-6">
+        {earlierProjects.map((p) => (
+          <ProjectCard key={p.title} {...p} />
+        ))}
+      </div>
 
       <div className="flex justify-center pt-3">
         <TextLink href={moreProjectsHref} external>

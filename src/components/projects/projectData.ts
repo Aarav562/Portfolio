@@ -3,7 +3,7 @@ import type { Metric } from "./EvidencePanel";
 
 type ProjectData = Omit<ProjectCardProps, "media">;
 
-/** Featured card content (Figma "ARA: Academic Research Assistant"). */
+/** Every project here has a public repository. Private work stays off the site. */
 export const featuredProject: ProjectData & {
   evidence: { metrics: Metric[]; notes: string[] };
 } = {
@@ -11,59 +11,73 @@ export const featuredProject: ProjectData & {
   featured: true,
   title: "ARA: Academic Research Assistant",
   description:
-    "Voice-first and text research assistant over academic PDFs, running on a fully local LLM stack.",
+    "Ask your papers a question by text or voice. Each citation opens the PDF at the highlighted lines.",
   highlights: [
-    "LangGraph agent rewrites follow-up questions from chat history, then routes each query to paper retrieval, web search or an AST-based safe calculator.",
-    "Hybrid retrieval: BM25 + bge-m3 dense search fused with Reciprocal Rank Fusion, cross-encoder reranking, and answers cited by file and page number.",
-    "Evaluated on 80 questions over 8 arXiv papers with an LLM judge and 15 ablations: Recall@8 49% → 76%, top-1 hit 21% → 57%; a no-reranker mode keeps 73% recall at ~0.1s retrieval.",
+    "The model can only point to passages the search found. The server turns those into a paper, a page and an excerpt, so it never writes a reference itself.",
+    "BM25 and bge-m3 dense search are fused with Reciprocal Rank Fusion, then reranked by a cross-encoder.",
+    "On 80 questions over 8 arXiv papers, Recall@8 rose from 49% to 76% and the top-1 hit rate from 21% to 57%.",
   ],
-  tech: ["Python", "LangGraph", "LangChain", "Ollama", "ChromaDB", "bge-m3", "Streamlit", "Edge-TTS"],
+  tech: ["LangGraph", "FastAPI", "React", "PostgreSQL", "ChromaDB", "Ollama", "Docker"],
   repo: {
-    url: "https://github.com/Aarav562/Academic-Voice-Research-Assistant",
-    path: "Aarav562/Academic-Voice-Research-Assistant",
+    url: "https://github.com/Aarav562/Academic-Research-Assistant",
+    path: "Aarav562/Academic-Research-Assistant",
   },
-  detailsHref: "https://github.com/Aarav562/Academic-Voice-Research-Assistant#readme",
+  detailsHref: "https://github.com/Aarav562/Academic-Research-Assistant#readme",
   evidence: {
     metrics: [
       { value: "76%", label: "Recall@8" },
       { value: "57%", label: "Top-1 hit" },
-      { value: "~0.1s", label: "Retrieval¹" },
     ],
-    notes: ["80 questions · 8 arXiv papers", "¹ No-reranker mode · 73% recall"],
+    notes: ["80 questions · 8 arXiv papers"],
   },
 };
 
-/** The two half-width cards in "Project row 1". */
 export const pairedProjects: ProjectData[] = [
   {
     index: "PROJECT / 02",
-    teamProject: true,
-    title: "Vignan Placement Agent",
+    title: "Conversational RAG API",
     description:
-      "AI assistant for the university placement cell: fetches Gmail, sorts placement-drive emails into cards, drafts and sends announcements to Telegram, and answers natural-language questions over the placement SQL database.",
+      "Upload a document, ask follow-up questions with citations, and book an interview in the same chat.",
     highlights: [
-      "Generates company-specific prep material from Tavily web search.",
-      "Exported to Excel and broadcast to students.",
+      "Follow-ups are rewritten into standalone questions before the search. If the evidence is missing, the source list comes back empty.",
+      "A booking is saved only after an explicit confirmation, and confirming twice never creates a second one.",
     ],
-    tech: ["FastAPI", "React (Vite)", "LangChain", "Groq", "SQLite", "Gmail API", "Telegram Bot"],
+    tech: ["FastAPI", "Qdrant", "Redis", "PostgreSQL", "Docker Compose"],
     repo: {
-      url: "https://github.com/nabinkoirala452/Placement-Agent",
-      path: "nabinkoirala452/Placement-Agent",
+      url: "https://github.com/Aarav562/Conversational-RAG-API",
+      path: "Aarav562/Conversational-RAG-API",
     },
-    detailsHref: "https://github.com/nabinkoirala452/Placement-Agent#readme",
+    detailsHref: "https://github.com/Aarav562/Conversational-RAG-API#readme",
   },
   {
     index: "PROJECT / 03",
+    title: "Breast Cancer Progression, Kaggle",
+    description:
+      "Ranks advanced breast cancer patients by risk of earlier progression, for a competition run by Novartis.",
+    highlights: [
+      "Registry and trial patients get separate models, because the score never compares the two groups.",
+      "Replacing a five-model ensemble with PCA and a Cox model cut the overfitting gap from 0.064 to 0.015. The public score stayed at 0.70.",
+    ],
+    tech: ["Python", "Cox regression", "PCA", "XGBoost"],
+    repo: {
+      url: "https://github.com/Aarav562/Novartis-Breast-Cancer-Progression-Prediction",
+      path: "Aarav562/Novartis-Breast-Cancer-Progression-Prediction",
+    },
+    detailsHref:
+      "https://github.com/Aarav562/Novartis-Breast-Cancer-Progression-Prediction#readme",
+  },
+];
+
+/** Older work, listed without highlighting it. */
+export const earlierProjects: ProjectData[] = [
+  {
+    index: "EARLIER",
     teamProject: true,
     title: "AI Admission Assistance Chatbot",
     description:
-      "RAG chatbot meant to be embedded on the university website, answering admission, eligibility, deadline and department questions.",
-    highlights: [
-      "489 Q&A pairs across 9 department sheets in persistent ChromaDB.",
-      "LangGraph flow with retrieval, LLM relevance grading and generation.",
-      "FastAPI REST endpoints with department filtering.",
-    ],
-    tech: ["FastAPI", "LangGraph", "ChromaDB", "LLaMA 3 (Groq)", "React"],
+      "RAG chatbot over 489 university Q&A pairs from 9 department sheets, built with FastAPI and LangGraph.",
+    highlights: [],
+    tech: ["FastAPI", "LangGraph", "ChromaDB", "React"],
     repo: {
       url: "https://github.com/nabinkoirala452/AI-Based-Admission-Assistance-Chatbot",
       path: "nabinkoirala452/AI-Based-Admission-Assistance-Chatbot",
@@ -71,26 +85,20 @@ export const pairedProjects: ProjectData[] = [
     detailsHref:
       "https://github.com/nabinkoirala452/AI-Based-Admission-Assistance-Chatbot#readme",
   },
-];
-
-/** "Project row 2": full-width card without media. */
-export const fakeNewsProject: ProjectData = {
-  index: "PROJECT / 04",
-  title: "Fake News Detection: Classical vs Neural NLP",
-  description:
-    "Comparative study of Logistic Regression, Naive Bayes, SVM and BiLSTM on short political claims (LIAR) and long-form articles (ISOT).",
-  highlights: [
-    "SVM reaches 99.5% F1 on ISOT.",
-    "BiLSTM lifts LIAR accuracy from ~62% to 88.9%.",
-    "Finding: dataset characteristics matter more than model complexity.",
-  ],
-  tech: ["Python", "Scikit-learn", "TensorFlow/Keras", "NLTK", "TF-IDF"],
-  repo: {
-    url: "https://github.com/Aarav562/Fake-News-Detection-Comparative-Analysis-of-Classical-vs-Neural-NLP-Models",
-    path: "Aarav562/Fake-News-Detection",
+  {
+    index: "EARLIER",
+    title: "Fake News Detection",
+    description:
+      "Compares classical models on two kinds of text: 99.5% F1 on long articles, about 62% accuracy on short political claims.",
+    highlights: [],
+    tech: ["Scikit-learn", "TensorFlow/Keras", "NLTK"],
+    repo: {
+      url: "https://github.com/Aarav562/Fake-News-Detection-Comparative-Analysis-of-Classical-vs-Neural-NLP-Models",
+      path: "Aarav562/Fake-News-Detection",
+    },
+    detailsHref:
+      "https://github.com/Aarav562/Fake-News-Detection-Comparative-Analysis-of-Classical-vs-Neural-NLP-Models#readme",
   },
-  detailsHref:
-    "https://github.com/Aarav562/Fake-News-Detection-Comparative-Analysis-of-Classical-vs-Neural-NLP-Models#readme",
-};
+];
 
 export const moreProjectsHref = "https://github.com/Aarav562?tab=repositories";
