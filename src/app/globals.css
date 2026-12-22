@@ -47,7 +47,7 @@ html {
   scroll-padding-top: 64px; /* height of the fixed navbar */
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   html {
     scroll-behavior: smooth;
   }
@@ -89,7 +89,7 @@ body {
   border-color: var(--color-accent);
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .passage:target {
     transition: background-size 600ms 250ms ease-out;
   }
@@ -101,13 +101,47 @@ mark {
   color: var(--color-fg);
 }
 
-@media (prefers-reduced-motion: no-preference) {
+@media screen and (prefers-reduced-motion: no-preference) {
   .map-query {
     transition: transform 450ms cubic-bezier(0.2, 0.7, 0.2, 1);
   }
 
   .map-links {
     animation: map-links 300ms 200ms ease-out backwards;
+  }
+
+  /* Bars that grow and lines that arrive when their InView block is reached. */
+  [data-inview] .bar-in {
+    transform-origin: left;
+  }
+
+  [data-inview="waiting"] .bar-in {
+    transform: scaleX(0);
+  }
+
+  [data-inview="waiting"] .line-in {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+
+  [data-inview="seen"] .bar-in {
+    transition: transform 520ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  [data-inview="seen"] .line-in {
+    transition:
+      opacity 420ms ease-out,
+      transform 420ms ease-out;
+  }
+
+  .screen-in {
+    animation: screen-in 350ms ease-out;
+  }
+
+  @keyframes screen-in {
+    from {
+      opacity: 0;
+    }
   }
 
   .hit-in {

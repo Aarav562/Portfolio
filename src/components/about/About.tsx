@@ -1,4 +1,5 @@
 import { Section } from "@/components/layout/Section";
+import { InView } from "@/components/ui/InView";
 import { PassageText } from "@/components/ui/PassageText";
 import { bio, facts } from "@/content/profile";
 
@@ -14,22 +15,24 @@ export function About() {
         ))}
       </div>
 
-      <dl className="mt-12 grid gap-x-12 gap-y-9 md:grid-cols-2">
-        {facts.map(({ id, label, title, date, detail }) => (
-          <div key={id} className="flex flex-col gap-1.5">
-            <dt className="text-note text-fg-secondary">
-              {label}
-              {date && `, ${date}`}
-            </dt>
-            <dd className="text-copy text-fg-secondary">
-              <PassageText id={id}>
-                <span className="text-fg">{title}</span>
-                {detail && <>. {detail}</>}
-              </PassageText>
-            </dd>
-          </div>
-        ))}
-      </dl>
+      <InView className="mt-12">
+        <dl className="grid gap-x-12 gap-y-9 md:grid-cols-2">
+          {facts.map(({ id, label, title, date, detail }, i) => (
+            <div key={id} style={{ transitionDelay: `${i * 90}ms` }} className="line-in flex flex-col gap-1.5">
+              <dt className="text-note text-fg-secondary">
+                {label}
+                {date && `, ${date}`}
+              </dt>
+              <dd className="text-copy text-fg-secondary">
+                <PassageText id={id}>
+                  <span className="text-fg">{title}</span>
+                  {detail && <>. {detail}</>}
+                </PassageText>
+              </dd>
+            </div>
+          ))}
+        </dl>
+      </InView>
     </Section>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { InView } from "@/components/ui/InView";
 import { skills } from "@/content/profile";
 import { ara, earlier, novartis, ragApi } from "@/content/projects";
 
@@ -47,13 +48,14 @@ export function SkillBoxes() {
         </p>
       </div>
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <InView className="grid gap-4 md:grid-cols-2">
         {skills.map(({ id, label, items }, box) => (
           <section
             key={id}
             id={id}
             aria-labelledby={`${id}-label`}
-            className={`passage-box rounded-xl border border-line bg-surface p-5 md:p-6 ${box === 0 ? "md:col-span-2" : ""}`}
+            style={{ transitionDelay: `${box * 90}ms` }}
+            className={`line-in passage-box rounded-xl border border-line bg-surface p-5 md:p-6 ${box === 0 ? "md:col-span-2" : ""}`}
           >
             <h3 id={`${id}-label`} className="text-copy font-medium">
               {label}
@@ -68,7 +70,7 @@ export function SkillBoxes() {
                   key={name}
                   style={{ transitionDelay: `${(box * 3 + i) * 18}ms` }}
                   className={`group flex flex-col items-center gap-2.5 text-center transition-opacity duration-300 ${
-                    used && !used.has(name) ? "opacity-25" : ""
+                    used && !used.has(name) ? "opacity-35" : ""
                   }`}
                 >
                   <svg
@@ -85,7 +87,7 @@ export function SkillBoxes() {
             </ul>
           </section>
         ))}
-      </div>
+      </InView>
     </div>
   );
 }

@@ -45,13 +45,13 @@ export function RecallSteps() {
               </span>
               <span aria-hidden className="flex h-2 gap-0.5">
                 <span
-                  className={`h-full bg-fg-muted ${i === 0 ? "rounded-r-sm" : ""}`}
-                  style={{ width: width(before) }}
+                  className={`bar-in h-full bg-fg-muted ${i === 0 ? "rounded-r-sm" : ""}`}
+                  style={{ width: width(before), transitionDelay: `${i * 160}ms` }}
                 />
                 {i > 0 && (
                   <span
-                    className="h-full min-w-1 rounded-r-sm bg-accent"
-                    style={{ width: width(recall - before) }}
+                    className="bar-in h-full min-w-1 rounded-r-sm bg-accent"
+                    style={{ width: width(recall - before), transitionDelay: `${i * 160 + 420}ms` }}
                   />
                 )}
               </span>
