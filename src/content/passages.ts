@@ -9,17 +9,19 @@ export type Passage = {
   /** Element id on the page, so a search result can link to the exact sentence. */
   id: string;
   group: Group;
-  /** Words added to the index but not shown, e.g. the project title. ARA does the same with its chunk headers. */
-  header: string;
+  /** Shown above a search result and indexed with the text, the way ARA puts a paper and section title on each chunk. */
+  label: string;
+  /** Extra words to index that a visitor might type but the page doesn't use. */
+  keywords?: string;
   text: string;
 };
 
 const fromProject = (project: Project, group: Group): Passage[] => {
   const { slug, title, summary, points, stack } = project;
   return [
-    { id: `${slug}-summary`, group, header: title, text: summary },
-    ...points.map((text, i) => ({ id: `${slug}-${i + 1}`, group, header: title, text })),
-    { id: `${slug}-stack`, group, header: `${title} built with stack`, text: stack.join(", ") },
+    { id: `${slug}-summary`, group, label: title, text: summary },
+    ...points.map((text, i) => ({ id: `${slug}-${i + 1}`, group, label: title, text })),
+    { id: `${slug}-stack`, group, label: title, keywords: "stack tech built with", text: stack.join(", ") },
   ];
 };
 
@@ -31,27 +33,30 @@ export const passages: Passage[] = [
     ({ slug, title, summary, stack }): Passage => ({
       id: `${slug}-summary`,
       group: "Earlier work",
-      header: `${title} ${stack.join(" ")}`,
+      label: title,
+      keywords: stack.join(" "),
       text: summary,
     }),
   ),
-  ...bio.map((text, i): Passage => ({ id: `bio-${i + 1}`, group: "About", header: "About Aarav", text })),
+  ...bio.map((text, i): Passage => ({ id: `bio-${i + 1}`, group: "About", label: "About", text })),
   ...facts.map(({ id, label, title, date, detail }): Passage => ({
     id,
     group: "About",
-    header: `${label} ${date ?? ""}`,
+    label,
+    keywords: date,
     text: detail ? `${title}. ${detail}` : title,
   })),
   ...skills.map(({ id, label, items }): Passage => ({
     id,
     group: "About",
-    header: `Skills ${label}`,
+    label: `Skills: ${label}`,
     text: items.join(", "),
   })),
   {
     id: "contact-line",
     group: "About",
-    header: "Contact hire email internship",
+    label: "Contact",
+    keywords: "hire hiring job email",
     text: contactLine,
   },
 ];
