@@ -1,29 +1,24 @@
+import { Container } from "@/components/layout/Container";
 import { TextLink } from "@/components/ui/TextLink";
+import { profile } from "@/content/profile";
 
-const footerLinks = [
-  { label: "GitHub", href: "https://github.com/Aarav562" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/aarav-dc" },
-];
-
-/**
- * Figma "Footer" (2:1631 desktop, 2:1755 mobile): a top rule with 40px above the content.
- * Desktop: copyright on the left, links on the right. Mobile: stacked 20px apart, plus a credit line
- * that only the mobile frame has.
- */
 export function Footer() {
   return (
-    <footer className="flex flex-col items-start gap-5 border-t border-line pt-10 font-mono text-caption text-fg-muted md:flex-row md:gap-6">
-      <p className="md:flex-1">© 2026 Aarav D.C</p>
-      <ul className="flex gap-6">
-        {footerLinks.map(({ label, href }) => (
-          <li key={href}>
-            <TextLink href={href}>
-              {label}
-            </TextLink>
+    <footer className="pt-24 pb-10 text-note text-fg-secondary md:pt-32">
+      <Container className="flex flex-wrap items-baseline justify-between gap-x-10 gap-y-4">
+        <p>© 2026 {profile.name}</p>
+        <ul className="flex gap-7">
+          <li>
+            <TextLink href={profile.github}>GitHub</TextLink>
           </li>
-        ))}
-      </ul>
-      <p className="md:hidden">Designed in Figma, built by me</p>
+          <li>
+            <TextLink href={profile.linkedin}>LinkedIn</TextLink>
+          </li>
+          <li>
+            <TextLink href="https://github.com/Aarav562/Portfolio">Source of this site</TextLink>
+          </li>
+        </ul>
+      </Container>
     </footer>
   );
 }

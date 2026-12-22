@@ -1,23 +1,21 @@
 import { Section } from "@/components/layout/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { SkillCard } from "./SkillCard";
-import { skillCategories } from "./skillsData";
+import { PassageText } from "@/components/ui/PassageText";
+import { skills } from "@/content/profile";
 
-/**
- * Skills section (heading from Figma 2:24).
- * Three category cards: stacked on mobile, two across from md, three across from lg.
- * The grid stretches each card to its row height.
- */
+/** Skills as plain text, one line per area. */
 export function Skills() {
   return (
-    <Section id="skills" containerClassName="flex flex-col gap-8">
-      <SectionHeading label="03 — Skills" title="A practical toolkit." />
-
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-        {skillCategories.map((category) => (
-          <SkillCard key={category.title} {...category} />
+    <Section id="skills" title="Skills">
+      <dl className="flex flex-col gap-5">
+        {skills.map(({ id, label, items }) => (
+          <div key={id} className="grid gap-x-8 gap-y-0.5 sm:grid-cols-[11rem_minmax(0,1fr)]">
+            <dt className="text-copy text-fg-secondary">{label}</dt>
+            <dd className="text-copy text-fg">
+              <PassageText id={id}>{items.join(", ")}</PassageText>
+            </dd>
+          </div>
         ))}
-      </div>
+      </dl>
     </Section>
   );
 }

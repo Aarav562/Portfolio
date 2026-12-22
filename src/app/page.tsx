@@ -1,5 +1,6 @@
 import { About } from "@/components/about/About";
 import { Contact } from "@/components/contact/Contact";
+import { Footer } from "@/components/contact/Footer";
 import { Hero } from "@/components/hero/Hero";
 import { Navbar } from "@/components/navbar/Navbar";
 import { Projects } from "@/components/projects/Projects";
@@ -10,13 +11,14 @@ export default function Home() {
     <>
       <Navbar />
       {/* pt-16 keeps content below the 64px fixed navbar. */}
-      <main className="pt-16">
+      <main id="top" className="pt-16">
         <Hero />
-        <About />
         <Projects />
+        <About />
         <Skills />
         <Contact />
       </main>
+      <Footer />
     </>
   );
 }

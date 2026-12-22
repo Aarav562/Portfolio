@@ -3,22 +3,23 @@ import { Container } from "./Container";
 
 type SectionProps = {
   /** Anchor id that the navbar links to, e.g. "about". */
-  id?: string;
+  id: string;
+  title: string;
   children: ReactNode;
-  className?: string;
-  containerClassName?: string;
 };
 
-/** Page section: 96px top padding on mobile and 160px on desktop, content inside a Container. */
-export function Section({
-  id,
-  children,
-  className = "",
-  containerClassName = "",
-}: SectionProps) {
+/** Page section on the same grid as the project rows: heading in the margin, content beside it. */
+export function Section({ id, title, children }: SectionProps) {
   return (
-    <section id={id} className={`pt-24 md:pt-40 ${className}`}>
-      <Container className={containerClassName}>{children}</Container>
+    <section id={id} aria-labelledby={`${id}-heading`} className="pt-20 md:pt-24">
+      <Container>
+        <div className="grid gap-x-12 gap-y-6 border-t border-line pt-8 lg:grid-cols-[17rem_minmax(0,1fr)]">
+          <h2 id={`${id}-heading`} className="text-heading font-medium">
+            {title}
+          </h2>
+          <div className="min-w-0">{children}</div>
+        </div>
+      </Container>
     </section>
   );
 }
