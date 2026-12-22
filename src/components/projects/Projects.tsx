@@ -9,7 +9,11 @@ import { SubmissionTable } from "./SubmissionTable";
 /** ARA at full width, two projects with their own evidence, then earlier work as a short list. */
 export function Projects() {
   return (
-    <section id="projects" aria-label="Projects" className="pt-24 md:pt-32">
+    <section id="projects" aria-labelledby="projects-heading" className="pt-24 md:pt-32">
+      {/* Read by screen readers; on screen the first project speaks for itself. */}
+      <h2 id="projects-heading" className="sr-only">
+        Projects
+      </h2>
       <Container className="flex flex-col gap-20 md:gap-24">
         <FeaturedProject />
         <ProjectRow project={ragApi}>
