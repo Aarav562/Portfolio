@@ -1,49 +1,25 @@
-import { Section } from "@/components/layout/Section";
-import { SectionHeading } from "@/components/ui/SectionHeading";
-import { TextLink } from "@/components/ui/TextLink";
-import { EvidencePanel } from "./EvidencePanel";
-import { ProjectCard } from "./ProjectCard";
-import {
-  earlierProjects,
-  featuredProject,
-  moreProjectsHref,
-  pairedProjects,
-} from "./projectData";
+import { Container } from "@/components/layout/Container";
+import { novartis, ragApi } from "@/content/projects";
+import { ChatExchange } from "./ChatExchange";
+import { EarlierWork } from "./EarlierWork";
+import { FeaturedProject } from "./FeaturedProject";
+import { ProjectRow } from "./ProjectRow";
+import { SubmissionTable } from "./SubmissionTable";
 
-/**
- * Projects section (Figma 2:23 desktop, 2:30 mobile).
- * Desktop rows: featured card, two half-width cards (24px gap), then two cards for earlier work.
- * Rows are 32px apart. On mobile every card stacks.
- */
+/** ARA at full width, two projects with their own evidence, then earlier work as a short list. */
 export function Projects() {
-  const { evidence, ...featured } = featuredProject;
-
   return (
-    <Section id="projects" containerClassName="flex flex-col gap-8">
-      <SectionHeading label="02 — Projects" title="Built, tested, shipped." />
-
-      <ProjectCard
-        {...featured}
-        media={<EvidencePanel {...evidence} />}
-      />
-
-      <div className="grid gap-8 md:grid-cols-2 md:gap-6">
-        {pairedProjects.map((p) => (
-          <ProjectCard key={p.title} {...p} />
-        ))}
-      </div>
-
-      <div className="grid gap-8 md:grid-cols-2 md:gap-6">
-        {earlierProjects.map((p) => (
-          <ProjectCard key={p.title} {...p} />
-        ))}
-      </div>
-
-      <div className="flex justify-center pt-3">
-        <TextLink href={moreProjectsHref} external>
-          More on GitHub ↗
-        </TextLink>
-      </div>
-    </Section>
+    <section id="projects" aria-label="Projects" className="pt-24 md:pt-32">
+      <Container className="flex flex-col gap-20 md:gap-24">
+        <FeaturedProject />
+        <ProjectRow project={ragApi}>
+          <ChatExchange />
+        </ProjectRow>
+        <ProjectRow project={novartis}>
+          <SubmissionTable />
+        </ProjectRow>
+        <EarlierWork />
+      </Container>
+    </section>
   );
 }

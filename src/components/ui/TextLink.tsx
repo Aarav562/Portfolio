@@ -3,22 +3,17 @@ import type { ReactNode } from "react";
 type TextLinkProps = {
   href: string;
   children: ReactNode;
-  external?: boolean;
   className?: string;
 };
 
-/** Figma "Text link": JetBrains Mono 13px in secondary text, brightening on hover. */
-export function TextLink({
-  href,
-  children,
-  external = false,
-  className = "",
-}: TextLinkProps) {
+/** Underlined text link. Web links open in a new tab; email and page links do not. */
+export function TextLink({ href, children, className = "" }: TextLinkProps) {
+  const external = href.startsWith("http");
   return (
     <a
       href={href}
       {...(external && { target: "_blank", rel: "noopener noreferrer" })}
-      className={`whitespace-nowrap font-mono text-label text-fg-secondary transition-colors hover:text-fg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent ${className}`}
+      className={`text-fg underline decoration-fg-muted decoration-1 underline-offset-[5px] transition-colors hover:decoration-accent focus-visible:rounded-xs focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-accent ${className}`}
     >
       {children}
     </a>

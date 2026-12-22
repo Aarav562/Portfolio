@@ -26,7 +26,7 @@ export function SocialLinks() {
       {links.map(({ icon, label, href }) => (
         <li key={href} className="flex items-center gap-2">
           <Image src={icon} alt="" width={16} height={16} />
-          <TextLink href={href} external={!href.startsWith("mailto:")}>
+          <TextLink href={href}>
             {label} ↗
           </TextLink>
         </li>

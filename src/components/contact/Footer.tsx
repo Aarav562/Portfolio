@@ -17,7 +17,7 @@ export function Footer() {
       <ul className="flex gap-6">
         {footerLinks.map(({ label, href }) => (
           <li key={href}>
-            <TextLink href={href} external>
+            <TextLink href={href}>
               {label}
             </TextLink>
           </li>
