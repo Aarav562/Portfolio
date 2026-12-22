@@ -60,7 +60,7 @@ export function FeaturedProject() {
           />
         </picture>
         <figcaption className="text-note text-fg-secondary">
-          A question about the ColBERT paper. The cited lines are marked on page 5.
+          A question about the ColBERT paper, answered with a citation to page 5.
         </figcaption>
       </figure>
 

@@ -13,7 +13,7 @@ export function SubmissionTable() {
         <thead className="text-fg-secondary">
           <tr className="border-b border-line-strong align-bottom">
             <th scope="col" className="pb-2.5 font-normal">Submission</th>
-            <th scope="col" className="pb-2.5 pl-3 text-right font-normal">Held-out</th>
+            <th scope="col" className="pb-2.5 pl-3 text-right font-normal whitespace-nowrap">Held-out</th>
             <th scope="col" className="pb-2.5 pl-3 text-right font-normal">Gap</th>
             <th scope="col" className="pb-2.5 pl-3 text-right font-normal">Public</th>
           </tr>

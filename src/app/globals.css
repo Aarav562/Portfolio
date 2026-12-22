@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 /*
- * Design tokens from Figma (file T3ZaCbB106K9xSeqoyvWgW, frames Desktop 2:19 / Mobile 2:26).
- * The site is dark-only; there is no light theme in the design.
+ * Colors come from Figma (file T3ZaCbB106K9xSeqoyvWgW, frame Desktop 2:19) unless marked otherwise.
+ * The site is dark-only. The accent is reserved for evidence: cited passages, search matches and measured gains.
  */
 @theme {
   /* Colors: Figma variables, plus the hard-coded border color */
   --color-bg: #0a0a0b; /* Background */
   --color-surface: #111113; /* Surface */
   --color-line: #1f1f23; /* borders and dividers (not a Figma variable) */
-  --color-line-strong: #2a2a30; /* "Team project" badge border (not a Figma variable) */
+  --color-line-strong: #2a2a30; /* form field and table header borders (not a Figma variable) */
   --color-fg: #ededef; /* Primary text */
   --color-fg-soft: #b9b9c1; /* running text, between primary and secondary (not a Figma variable) */
   --color-fg-secondary: #8b8b94; /* Secondary text */
@@ -38,54 +38,8 @@
   --text-note: 0.9375rem;
   --text-note--line-height: 1.55;
 
-  /* Type scale: size / line-height / tracking */
-  --text-display: 72px;
-  --text-display--line-height: 1.1;
-  --text-display--letter-spacing: -1.44px;
-  --text-headline: 44px;
-  --text-headline--line-height: 1.25;
-  --text-headline--letter-spacing: -0.88px;
-  --text-title: 32px;
-  --text-title--line-height: 1.25;
-  --text-metric: 30px;
-  --text-metric--line-height: 1.6;
-  --text-metric-sm: 25px; /* mobile project metrics */
-  --text-metric-sm--line-height: 1.6;
-  --text-card-title: 28px;
-  --text-card-title--line-height: 1.6;
-  --text-card-title-sm: 24px; /* project titles (featured card on mobile too) */
-  --text-card-title-sm--line-height: 1.6;
-  --text-subtitle: 25px;
-  --text-subtitle--line-height: 1.4;
-  --text-subtitle-sm: 22px; /* mobile hero role line */
-  --text-subtitle-sm--line-height: 1.4;
-  --text-lead: 18px;
-  --text-lead--line-height: 1.6;
-  --text-logo: 17px;
-  --text-logo--line-height: 1.6;
-  --text-body: 16px;
-  --text-body--line-height: 1.6;
-  --text-body-sm: 15px;
-  --text-body-sm--line-height: 1.6;
-  --text-ui: 14px;
-  --text-ui--line-height: 1.6;
-  --text-label: 13px;
-  --text-label--line-height: 1.6;
-  --text-caption: 12px;
-  --text-caption--line-height: 1.6;
-  --text-micro: 11px;
-  --text-micro--line-height: 1.6;
-  --text-nano: 10px;
-  --text-nano--line-height: 1.6;
-  --text-pico: 9px; /* mobile repo paths */
-  --text-pico--line-height: 1.6;
-
   /* Layout */
-  --container-page: 1120px; /* content width inside 160px gutters at 1440 */
-
-  /* Radius */
-  --radius-button: 8px;
-  --radius-card: 12px;
+  --container-page: 1120px; /* content width */
 }
 
 html {
