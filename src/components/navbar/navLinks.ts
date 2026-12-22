@@ -1,9 +1,10 @@
-export const navLinks = [
-  { label: "About", href: "#about" },
-  { label: "Projects", href: "#projects" },
-  { label: "Skills", href: "#skills" },
-  { label: "Contact", href: "#contact" },
-] as const;
+import { profile } from "@/content/profile";
 
-/** Résumé PDF served from public/resume.pdf; opens in a new tab. */
-export const resumeHref = "/resume.pdf";
+/** In page order. `wide` links are left out on phones, where the row has space for four. */
+export const navLinks = [
+  { label: "Projects", href: "#projects" },
+  { label: "About", href: "#about" },
+  { label: "Skills", href: "#skills", wide: true },
+  { label: "Contact", href: "#contact" },
+  { label: "Résumé", href: profile.resume },
+];
